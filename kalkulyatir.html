@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            body { text-align: center; font-family: sans-serif; }
+            input { padding: 10px; font-size: 20px; width: 100px; border-radius: 10px; text-align: center; }
+            button { padding: 10px 20px; font-size: 20px; border-radius: 10px; border: none; background-color: blue; color: white; margin: 5px; }
+        </style>
+    </head>
+    <body>
+
+        <h1>Kalkulyatir</h1>
+         
+        <input id="son1" placeholder="1-son">
+        <input id="son2" placeholder="2-son">
+
+        <br><br>
+        <button onclick="qosh()">+</button>
+        <button onclick="ayir()">-</button>
+        <button onclick="kopaytir()">*</button>
+        <button onclick="bol()">/</button>
+
+        <h2>Natija: <span id="natija">0</span></h2>
+        
+        <script>
+            function qosh() {
+                let a = Number(document.getElementById("son1").value);
+                let b = Number(document.getElementById("son2").value);
+                document.getElementById("natija").innerText=a+b;
+            }
+
+            function ayir() {
+                let a = Number(document.getElementById("son1").value);
+                let b = Number(document.getElementById("son2").value);
+                document.getElementById("natija").innerText=a-b;
+            }
+           
+            function kopaytir() {
+                let a = Number(document.getElementById("son1").value);
+                let b = Number(document.getElementById("son2").value);
+                document.getElementById("natija").innerText=a*b;
+            }
+
+            function bol() {
+                let a = Number(document.getElementById("son1").value);
+                let b = Number(document.getElementById("son2").value);
+                document.getElementById("natija").innerText=a/b;
+            }
+        </script>
+        
+    </body>
+</html>

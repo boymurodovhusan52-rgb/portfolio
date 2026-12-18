@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            body { text-align: center; font-family: sans-serif; }
+            input { padding: 10px; font-size: 20px; width: 100px; border-radius: 10px; text-align: center; }
+            button { padding: 10px 10px; font-size: 18px; border-radius: 10px; border: none; background-color: purple; color: white; }
+        </style>
+    </head>
+    <body>
+
+        <h1>Soni top!</h1>
+        <p>Men 1 dan 10 gacha son o'yladim. Topa olasanmi?</p>
+
+        <input id="taxmin" placeholder="Son...">
+        <button onclick="tekshir()">Tekshir</button>
+
+        <h2 id="javob"></h2>
+        <button onclick="qayta()">Yangi o'yin</button>
+
+        <script>
+            let yashirinSon = Math.floor(Math.random()*10)+1;
+
+            function tekshir() {
+                let taxmin = Number(document.getElementById("taxmin").value);
+
+                if (taxmin == yashirinSon) {
+                    document.getElementById("javob").innerText="topding! Sen zo'rsan!";
+                }else if (taxmin < yashirinSon) {
+                    document.getElementById("javob").innerText="Kattaroqson o'yla!";
+                }else{
+                    document.getElementById("javob").innerText="Kichikroq son o'yla";
+                }
+            }
+
+            function qayta() {
+                yashirinSon=Math.floor(Math.random()*10)+1;
+                document.getElementById("javob").innerText="";
+                document.getElementById("taxmin").value="";
+            }
+        </script>
+
+    </body>
+</html>

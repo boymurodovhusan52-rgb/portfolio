@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Kiyim Do'koni</title>
+        <style>
+            body { font-family: Arial; margin: 0; text-align: center; background: #f5f5f5; }
+            .tepa { background: #222; color: white; border: none; padding: 40px; }
+            .tugma { background: orange; color: white; border: none; padding: 12px 25px; border-radius: 8px; font-weight: bold; cursor: pointer; margin: 5px; }
+            .mahsulotlar { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; padding: 30px; }
+            .mahsulot {background: white; width: 200px; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+            .narx { color: orange; font-weight: bold; font-size: 18px; }
+        </style>
+    </head>
+    <body>
+
+        <div class="tepa">
+            <h1>👕 Bizning Do'kon</h1>
+            <p>Sifatli kiyimlar, arzon narxlar</p>
+            <h2>Jami: <span id="jami">0</span>so'm</h2>
+            <button class="tugma" onclick="buyurtma()">Buyurtma berish</button>
+            <button class="tugma" onclick="ochir()">Oxirgisi o'chirish</button>
+        </div>
+
+        <h2>Mahsulotlar</h2>
+        <div class="mahsulotlar">
+            <div class="mahsulot">
+                <h3>👕 Futbolka</h3>
+                <p class="narx">80 000 so'm</p>
+                <button class="tugma" onclick="tanla('Futbolka', 80000)">Tanlash</button>
+            </div>
+            <div class="mahsulot">
+                <h3>👖 Shim</h3>
+                <p class="narx">150 000 so'm</p>
+                <button class="tugma" onclick="tanla('Shim', 150000)">Tanlash</button>
+            </div>
+            <div class="mahsulot">
+                <h3>🧢 Kepka</h3>
+                <p class="narx">50 000 so'm</p>
+                <button class="tugma" onclick="tanla('Kepka', 50000)">Tanlash</button>
+            </div>
+            <div class="mahsulot">
+                <h3>👟 Krossovka</h3>
+                <p class="narx">250 000 so'm</p>
+                <button class="tugma" onclick="tanla('Krosovka', 250000)">Tanlash</button>
+            </div>
+        </div>
+
+        <h3>Tanlanganlar:</h3>
+        <ul id="royxat"></ul>
+        <h2 id="natija"></h2>
+
+        <script>
+            let jami=0;
+            let narxlar=[];
+            function tanla(nom, narx) {
+                jami=jami+narx;
+                narxlar.push(narx);
+                document.getElementById("jami").innerText=jami;
+                document.getElementById("royxat").innerHTML=document.getElementById("royxat").innerHTML+"<li>"+nom+"-"+narx+"so'm</li>";
+            }
+            function buyurtma() {
+                document.getElementById("natija").innerText="Rahmat! Jami:" +jami+ "so'm.Buyurtmangiz qabul qilindi!";
+                jami=0;
+                narxlar=[];
+                document.getElementById("jami").innerText=0;
+                document.getElementById("royxat").innerHTML="";            
+            }
+            function ochir() {
+                if (narxlar.length>0) {
+                    let oxirgiNarx=narxlar.pop();
+                    jami=jami-oxirgiNarx;
+                    document.getElementById("jami").innerText=jami;
+                    let royxat=document.getElementById("royxat");
+                    royxat.removeChild(royxat.lastElementChild);
+                }
+            }
+        </script>
+
+    </body>
+</html>

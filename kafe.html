@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            body { font-family: sans-serif; text-align: center; margin: 0; }
+            .tepa { background-color: #2d2d2d; color: white; padding: 40px; }
+            .tugma { background-color: orange; color: white; padding: 15px 30px; font-size: 18px; border: none; border-radius: 10px; }
+            .taom { border: 1px solid #ddd; border-radius: 10px; padding: 15px; margin: 10px; display: inline-block; width: 200px; }
+            body {
+                font-family: Arial;
+                margin: 0;
+                display: flex;
+            }
+
+            .tepa {
+                background: #222;
+                color: white;
+                width: 300px;
+                padding: 30px;
+                min-height: 100vh;
+            }
+
+            button {
+                background: orange;
+                border: none;
+                padding: 10px 15px;
+                border-radius: 8px;
+                cursor: pointer;
+                font-weight: bold;
+            }
+
+            button:hover {
+                background: #ff8c00;
+                transform: scale(1.05);
+            }           
+            
+            .menu {
+                padding: 30px;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .menu h2 {
+                width: 100%;
+                text-align: center;
+            }
+
+            @media (max-width: 600px) {
+                body {
+                    flex-direction: column;
+                }
+            }
+
+            .taom {
+                background: white;
+                padding: 20px;
+                border-radius: 15px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0,1);
+                width: 200px; 
+                text-align: center;
+                transition: 0.3s;
+            }
+
+            .taom:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            }
+        </style>
+    </head>
+    <body>
+
+        <div class="tepa">
+            <h1>Bizning Kafe</h1>
+            <p>Mazali taomlar, iliq muhit</p>
+            <h2>Jami: <span id="jami">0</span> so'm</h2>
+            <button class="tugma" onclick="buyurtma()">Buyurtma berish</button>
+            <button onclick="ochir()">Oxirgisini o'chirish</button>
+        </div>
+
+      <div class="menu"></div>
+        <h2>Menu</h2>
+
+        <div class="taaom">
+            <h3>🍚 Osh</h3>
+            <p>25.000 so'm</p>
+            <button onclick="tanla('Osh', 25000)">Tanlash</button>
+        </div>
+
+        <div class="taom">
+            <h3>🍜 Lag'mon</h3>
+            <p>22.000 so'm</p>
+            <button onclick="tanla('Lag\'mon', 22000)">Tanlash</button>
+        </div>
+
+        <div class="taom">
+            <h3>🍢 Shashlik</h3>
+            <p>35.000 so'm</p>
+            <button onclick="tanla('Shashlik', 35000)">Tanlash</button>
+        </div>
+
+        <div class="taom">
+            <h3>🍲 Sho'rva</h3>
+            <p>30.000 so'm</p>
+            <button onclick="tanla('Sho\'rva', 30000)">Tanlash</button>
+        </div>
+
+        <h2 id="natija"></h2>
+
+        <h3>Tanlanganlar:</h3>
+        <ul id="royxat"></ul>
+      
+        <h2 id="jami"></h2>
+        <span id="jami">0</span>
+
+        <p>Manzil: Toshkent, Chilonzor <br>Telefon: +998 90 123-45-67</p>
+
+        <script>
+            let jami = 0;
+            let narxlar=[];
+
+            function tanla(nom, narx) {
+                jami=jami+narx;
+                narxlar.push(narx);
+                document.getElementById("jami").innerText=jami;
+                document.getElementById("royxat").innerHTML=document.getElementById("royxat").innerHTML+"<li>"+nom+"-"+narx+"so'm</li>";
+            }
+
+            function buyurtma() {
+                document.getElementById("natija").innerText="Rahmat! Jami:"+jami+"so'm. Buyurtmangiz qabul qilindi!";
+                jami=0;
+                document.getElementById("jami").innerText=0;
+                document.getElementById("royxat").innerHTML="";
+            }
+
+            function ochir() {
+                if (narxlar.length>0) {
+                    let oxirgiNarx=narxlar.pop();
+                    jami=jami-oxirgiNarx;
+                    document.getElementById("jami").innerText=jami;
+
+                    let royxat=document.getElementById("royxat");
+                    royxat.removeChild(royxat.lastElementChild);
+                }
+            }
+        </script>
+
+    </body>
+</html>s

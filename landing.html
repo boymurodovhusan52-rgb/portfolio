@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Barber Shop - Soch Olish</title>
+        <style>
+            body {
+                font-family: Arial;
+                margin: 0;
+                text-align: center;
+                background: #f5f5f5;
+            }
+            .tepa {
+                background: #222;
+                color: white;
+                padding: 60px 20px;
+            }
+            .tepa h1 {
+                font-size: 40px;
+                margin: 0;
+            }
+            .tepa p {
+                font-size: 18px;
+                color: #ccc;
+            }
+            .tugma {
+                display: inline-block;
+                background: orange;
+                color: white;
+                padding: 15px 30px;
+                border-radius: 10px;
+                text-decoration: none;
+                font-weight: bold;
+                font-size: 18px;
+                margin-top: 20px;
+            }
+            .quti {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+                padding: 30px;
+            }
+            .karta {
+                background: white;
+                width: 220px;
+                padding: 20px;
+                border-radius: 15px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            }
+            .narx {
+                background: white;
+                padding: 30px;
+                margin: 20px;
+                border-radius: 15px;
+            }
+
+            input, select {
+                padding: 12px;
+                width: 250px;
+                border-radius: 8px;
+                border: 1px solid #ccc;
+                font-size: 16px;
+            }
+        </style>
+    </head>
+    <body>
+
+        <div class="tepa">
+            <h1>💈 Barber Shop</h1>
+            <p>Chiroyli soch-chiroyli kayfiyat</p>
+            <a class="tugma" href="#">Yozilish</a>
+        </div>
+
+        <h2>Nega biz?</h2>
+        <div class="quti">
+            <div class="karta">
+                <h3>⚡ Tez</h3>
+                <p>30 daqiqa tayyor</p>
+        </div>
+        <div class="karta">
+            <h3>💎 Sifatli</h3>
+            <p>10 yillik tajriba</p>
+        </div>
+        <div class="karta">
+            <h3>💰 Arzon</h3>
+            <p>50 000 so'mdan boshlanadi</p>
+        </div>
+        </div>
+
+        <div class="narx">
+            <h2>Narxlar</h2>
+            <p>Soch olish-50 000 so'm</p>
+            <p>Soqol olish-30 000 so'm</p>
+            <p>Soch+Soqol-70 000 so'm</p>
+            <a class="tugma" href="#">Yozilish</a>
+        </div>
+
+        <div class="narx">
+            <h2>Yozilish</h2>
+            <input id="ism" placeholder="Ismingiz">
+            <br><br>
+            <input id="tel" placeholder="Telifoningiz">
+            <br><br>
+            <select id="xizmat">
+                <option>Soch olish-50 000 so'm</option>
+                <option>Soqol olish-30 000 so'm</option>
+                <option>Soch+Soqol-70 000 so'm</option>
+            </select>
+            <br><br>
+            <input type="date" id="sana">
+            <br><br>
+            <input type="time" id="vaqt">
+            <br><br>
+            <button class="tugma" onclick="yubor()">Yuborish</button>
+            <h3 id="xabar"></h3>
+        </div>
+
+        <script>
+            function yubor() {
+                let ism=document.getElementById("ism").value;
+                let tel=document.getElementById("tel").value;
+                let xizmat=document.getElementById("xizmat").value;
+                let sana=document.getElementById("sana").value;
+                let vaqt=document.getElementById("vaqt").value;
+                if (ism=="" || tel=="" || sana=="" || vaqt=="") {
+                    document.getElementById("xabar").innerText="Iltimos, ismingiz va telefoningizni yozing!";
+                } else {
+                    document.getElementById("xabar").innerText="Rahmat, " + ism + "! Siz" + xizmat + "tanladingiz. Sana:" + sana + "Vaqt" + vaqt + ". Sizga" + tel + " ga qo'ng'iroq qilamiz"
+                }
+            } 
+        </script>
+
+    </body>
+</html>

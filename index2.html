@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            body { text-align: center; font-family: sans-serif; }
+            button {padding: 15px 25px; font-size: 18px; border-radius: 10px; border: none; margin: 5px; }
+            .yashil { background-color: green; color: white; }
+            .sariq { background-color: orange; color: white; }
+            .kulrang { background-color: gray; color: white; }
+            .qizil { background-color: red; color: white; }
+        </style>
+    </head>
+<body>
+<h1>Hisob: <span id="son">0</span></h1>
+<h2 id="natija"></h2>
+
+<p>Husan yoz</p>
+<input id="ism" placeholder="Husan...">
+<br><br>
+
+<button class="yashil" onclick="oshir()">+1 qo'sh</button>
+<button class="sariq" onclick="kamaytir()">-1 ayir"></button>
+<button class="kulrang" onclick="qayta()">Qaytadan</button>
+
+<script>
+    let count = 0;
+
+    function oshir() {
+        count++;
+        document.getElementById("son").innerText=count;
+        tekshir();
+    }
+
+    function kamaytir() {
+        if (count>0) {
+            count--;
+            document.getElementById("son").innerText=count;
+            tekshir();
+        }
+    }
+
+    function qayta() {
+        count=0;
+        document.getElementById("son").innerText=0;
+        document.getElementById("natija").innerText="";
+    }
+</script>
+
+</body>
+</html>

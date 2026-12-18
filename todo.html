@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            body { text-align: center; font-family: sans-serif; }
+            button { padding: 10px 20px; font-size: 16px; border-radius: 10px; border: none; background-color: green; color: white; }
+            input { padding: 10px; font-size: 16px; border-radius: 10px; }
+            ul { list-style: none; }
+            li { font-size: 20px; margin: 5px; cursor: pointer; }
+            .bajarildi { text-decoration: line-through; color: gray; }
+        </style>
+    </head>
+    <body>
+
+        <h1>Mening vazifalarim</h1>
+
+        <input id="vazifa" placeholder="Vazifani yoz...">
+        <button onclick="qosh()">Qo'sh</button>
+
+        <ul id="royxat"></ul>
+
+        <script>
+            function qosh() {
+                let matn=document.getElementById("vazifa").value;
+
+                if(matn!="") {
+                    let yangi=document.createElement("li"); 
+                    yangi.innerText=matn+"";
+
+                    yangi.onclick=function() {
+                        yangi.classList.toggle("bajarildi");
+                    };
+
+                    let ochirTugma=document.createElement("button");
+                    ochirTugma.innerText="X";
+                    ochirTugma.className="ochir";
+                    ochirTugma.onclick=function() {
+                        yangi.remove();
+                    }
+                    
+                    yangi.appendChild(ochirTugma);
+                    document.getElementById("royxat").appendChild(yangi);   
+                    document.getElementById("vazifa").value="";
+                }
+            }
+        </script>
+        
+    </body>
+</html>     
