@@ -2,6 +2,7 @@
 <html>
     <head>
         <title>Kiyim Do'koni</title>
+        <meta name="viewport" content="width=device-width,initial-scale=1">
         <style>
             body { font-family: Arial; margin: 0; text-align: center; background: #f5f5f5; }
             .tepa { background: #222; color: white; border: none; padding: 40px; }
@@ -9,7 +10,10 @@
             .mahsulotlar { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; padding: 30px; }
             .mahsulot {background: white; width: 200px; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
             .narx { color: orange; font-weight: bold; font-size: 18px; }
-        </style>
+        @media (max-width: 1000px) {
+        .mahsulotlar {flex-direction: column; align-items: cente; }
+        .mahsulot { width: 85%; }
+            </style>
     </head>
     <body>
 
